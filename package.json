@@ -1,0 +1,36 @@
+{
+  "name": "uask-qa-automation-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "U-Ask QA Automation - Playwright + TypeScript framework",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test src/tests/ui",
+    "test:ai": "playwright test src/tests/ai",
+    "test:security": "playwright test src/tests/security",
+    "test:a11y": "playwright test src/tests/accessibility",
+    "test:deepeval": "node scripts/run-deepeval.js",
+    "test:report": "playwright test --reporter=list,allure-playwright",
+    "test:summary": "node scripts/generate-summary.js",
+    "allure:generate": "allure generate ./allure-results --clean -o ./reports/allure-report || true",
+    "allure:open": "allure open ./reports/allure-report || true",
+    "lint": "eslint './src/**/*.ts' --fix",
+    "format": "prettier --write './**/*.{ts,js,json,md}'"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^18.0.0",
+    "allure-commandline": "^2.15.0",
+    "allure-playwright": "^2.0.0",
+    "axe-playwright": "^2.0.0",
+    "axios": "^1.4.0",
+    "dotenv": "^16.0.0",
+    "eslint": "^8.0.0",
+    "natural": "^6.3.0",
+    "pino": "^8.0.0",
+    "prettier": "^2.0.0",
+    "typescript": "^4.8.0"
+  }
+}
